@@ -1,0 +1,584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizNova | Student Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    background: #090817;
+    color: white;
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    padding: 30px 20px;
+    background: #141126;
+    border-right: 1px solid #ffffff13;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    margin: 0 10px 55px;
+}
+
+.logo span {
+    color: #a875ff;
+}
+
+.menu-title {
+    color: #77738f;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 25px 12px 15px;
+}
+
+.menu a {
+    display: block;
+    text-decoration: none;
+    color: #aaa7c2;
+    padding: 14px;
+    margin: 7px 0;
+    border-radius: 10px;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    color: white;
+    background: linear-gradient(100deg,#793fe6,#44249a);
+}
+
+.main {
+    margin-left: 245px;
+    padding: 35px 45px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.topbar h2 {
+    font-size: 22px;
+}
+
+.topbar p {
+    color: #9994b2;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1b1830;
+    border: 1px solid #ffffff15;
+    padding: 10px 16px;
+    border-radius: 12px;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#a15cff,#4b37b7);
+    font-weight: 800;
+}
+
+.profile small {
+    color: #aaa7c2;
+    font-size: 11px;
+}
+
+.hero {
+    padding: 35px;
+    border-radius: 20px;
+    background: linear-gradient(110deg,#5123a5,#22266c);
+    border: 1px solid #ffffff20;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "✦";
+    position: absolute;
+    font-size: 180px;
+    color: #ffffff0c;
+    right: 50px;
+    top: -40px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 13px;
+    color: #e1d5ff;
+    line-height: 1.8;
+    max-width: 480px;
+}
+
+.hero button {
+    margin-top: 22px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    background: white;
+    color: #5427a9;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    padding: 22px;
+    background: #17142a;
+    border: 1px solid #ffffff15;
+    border-radius: 15px;
+}
+
+.stat-card span {
+    font-size: 24px;
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin: 12px 0 6px;
+    color: #b58aff;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: #9994b2;
+}
+
+.section-title {
+    margin-bottom: 22px;
+}
+
+.section-title h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #9994b2;
+    font-size: 12px;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.subject {
+    padding: 25px;
+    border-radius: 17px;
+    background: linear-gradient(145deg,#211d39,#131126);
+    border: 1px solid #ffffff16;
+    transition: .3s;
+}
+
+.subject:hover {
+    transform: translateY(-7px);
+    border-color: #965cff;
+    box-shadow: 0 12px 35px #783cff25;
+}
+
+.subject-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.html { background: #ff713522; }
+.css { background: #368bff22; }
+.js { background: #f6d94b22; }
+
+.subject h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.subject p {
+    color: #9994b2;
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 42px;
+}
+
+.subject-info {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa7c2;
+    font-size: 11px;
+    margin: 22px 0;
+}
+
+.subject button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(110deg,#9856ff,#6334dc);
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.subject button:hover,
+.hero button:hover {
+    transform: translateY(-2px);
+}
+
+.history {
+    margin-top: 40px;
+    padding: 25px;
+    border-radius: 16px;
+    background: #17142a;
+    border: 1px solid #ffffff15;
+}
+
+.history h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 1px solid #ffffff12;
+    font-size: 12px;
+    color: #aaa7c2;
+    gap: 10px;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.score {
+    color: #65e6a1;
+    font-weight: 700;
+}
+
+footer {
+    text-align: center;
+    color: #77738f;
+    padding: 35px 0 10px;
+    font-size: 11px;
+}
+
+.logout {
+    color: #ff8888 !important;
+    cursor: pointer;
+}
+
+@media(max-width:1000px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 200px;
+        padding: 25px;
+    }
+
+    .subjects {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:650px) {
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 18px;
+    }
+
+    .logo {
+        margin: 0 0 15px;
+    }
+
+    .menu-title {
+        display: none;
+    }
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .menu a {
+        padding: 10px;
+        margin: 0;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px 16px;
+    }
+
+    .stats,
+    .subjects {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .profile {
+        padding: 7px;
+    }
+
+    .profile small {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">QUIZ<span>NOVA.</span></div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <div class="menu">
+        <a href="#" class="active">▦ Dashboard</a>
+        <a href="#subjects">▣ Take Quiz</a>
+        <a href="#history">◷ My Results</a>
+        <a href="index.html" class="logout" onclick="logout()">↪ Logout</a>
+    </div>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h2>Student Dashboard</h2>
+            <p>Welcome back! Ready to test your knowledge?</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar" id="avatar">S</div>
+            <div>
+                <strong id="studentName">Student</strong><br>
+                <small>Student Account</small>
+            </div>
+        </div>
+    </div>
+
+    <section class="hero">
+        <h1 id="welcome">Hello, Student! 👋</h1>
+        <p>
+            Your learning journey continues here. Choose a subject,
+            challenge yourself with quizzes and improve your performance.
+        </p>
+        <button onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">
+            Explore Quizzes →
+        </button>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>📚</span>
+            <h2>03</h2>
+            <p>Available Subjects</p>
+        </div>
+
+        <div class="stat-card">
+            <span>📝</span>
+            <h2 id="quizCount">0</h2>
+            <p>Quizzes Completed</p>
+        </div>
+
+        <div class="stat-card">
+            <span>🏆</span>
+            <h2 id="averageScore">0%</h2>
+            <p>Average Score</p>
+        </div>
+    </section>
+
+    <section id="subjects">
+        <div class="section-title">
+            <h2>Choose Your Subject</h2>
+            <p>Select a subject and start your quiz challenge.</p>
+        </div>
+
+        <div class="subjects">
+
+            <div class="subject">
+                <div class="subject-icon html">🌐</div>
+                <h3>HTML</h3>
+                <p>Test your knowledge of HTML tags, elements and web structure.</p>
+                <div class="subject-info">
+                    <span>10 Questions</span>
+                    <span>10 Minutes</span>
+                </div>
+                <button onclick="startQuiz('HTML')">Start Quiz →</button>
+            </div>
+
+            <div class="subject">
+                <div class="subject-icon css">🎨</div>
+                <h3>CSS</h3>
+                <p>Explore styling, layouts, colors, animations and responsive design.</p>
+                <div class="subject-info">
+                    <span>10 Questions</span>
+                    <span>10 Minutes</span>
+                </div>
+                <button onclick="startQuiz('CSS')">Start Quiz →</button>
+            </div>
+
+            <div class="subject">
+                <div class="subject-icon js">⚡</div>
+                <h3>JavaScript</h3>
+                <p>Challenge yourself with JavaScript programming and logic questions.</p>
+                <div class="subject-info">
+                    <span>10 Questions</span>
+                    <span>10 Minutes</span>
+                </div>
+                <button onclick="startQuiz('JavaScript')">Start Quiz →</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="history" id="history">
+        <h2>Recent Quiz Results</h2>
+        <div id="resultList"></div>
+    </section>
+
+    <footer>
+        © 2026 QuizNova | Student Learning Portal
+    </footer>
+
+</main>
+
+<script>
+const student = JSON.parse(localStorage.getItem("currentStudent"));
+
+if (!student) {
+    alert("Please login first.");
+    window.location.href = "login.html";
+} else {
+    document.getElementById("studentName").textContent = student.name;
+    document.getElementById("welcome").textContent =
+        "Hello, " + student.name.split(" ")[0] + "! 👋";
+    document.getElementById("avatar").textContent =
+        student.name.charAt(0).toUpperCase();
+}
+
+function logout() {
+    localStorage.removeItem("currentStudent");
+}
+
+function startQuiz(subject) {
+    localStorage.setItem("selectedSubject", subject);
+    window.location.href = "quiz.html";
+}
+
+function loadResults() {
+    const allResults = JSON.parse(localStorage.getItem("quizResults")) || [];
+
+    const myResults = allResults.filter(result =>
+        result.email === student.email
+    );
+
+    document.getElementById("quizCount").textContent = myResults.length;
+
+    let average = 0;
+
+    if (myResults.length > 0) {
+        average = Math.round(
+            myResults.reduce((sum, result) => sum + result.percentage, 0) /
+            myResults.length
+        );
+    }
+
+    document.getElementById("averageScore").textContent = average + "%";
+
+    const list = document.getElementById("resultList");
+
+    if (myResults.length === 0) {
+        list.innerHTML =
+            '<p style="color:#9994b2;font-size:12px;">No quiz results yet. Complete your first quiz!</p>';
+        return;
+    }
+
+    list.innerHTML = "";
+
+    myResults.slice().reverse().slice(0, 5).forEach(result => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+
+        const subjectName = document.createElement("span");
+        subjectName.textContent = result.subject;
+
+        const score = document.createElement("span");
+        score.className = "score";
+        score.textContent = result.percentage + "%";
+
+        const date = document.createElement("span");
+        date.textContent = result.date || "";
+
+        item.append(subjectName, score, date);
+        list.appendChild(item);
+    });
+}
+
+if (student) {
+    loadResults();
+}
+</script>
+
+</body>
+</html>

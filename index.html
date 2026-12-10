@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizNova | Online Quiz Platform</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #090817;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #762cff;
+            filter: blur(180px);
+            opacity: 0.22;
+            top: -150px;
+            left: -150px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #00c8ff;
+            filter: blur(180px);
+            opacity: 0.13;
+            bottom: -150px;
+            right: -100px;
+            z-index: -1;
+        }
+
+        /* NAVBAR */
+        nav {
+            width: 100%;
+            padding: 24px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #a875ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: #aaa7c2;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .login {
+            padding: 11px 22px;
+            color: white;
+            background: transparent;
+            border: 1px solid #51486d;
+            border-radius: 9px;
+        }
+
+        .signup {
+            padding: 11px 22px;
+            color: white;
+            background: linear-gradient(135deg,#914cff,#6334dc);
+            border-radius: 9px;
+            box-shadow: 0 0 20px #7739e955;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 570px;
+            padding: 85px 8% 65px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 16px;
+            border-radius: 30px;
+            background: #24183e;
+            border: 1px solid #593a91;
+            color: #c5a7ff;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5.5vw, 70px);
+            line-height: 1.12;
+            font-weight: 900;
+            letter-spacing: -3px;
+            max-width: 650px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg,#b18aff,#5de0ff);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: #aaa7c2;
+            font-size: 16px;
+            line-height: 1.8;
+            margin: 25px 0 32px;
+            max-width: 520px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            padding: 16px 27px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 700;
+            background: linear-gradient(120deg,#9b5cff,#6434e8);
+            box-shadow: 0 8px 30px #753cff55;
+        }
+
+        .secondary-btn {
+            padding: 16px 27px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            background: #ffffff0b;
+            border: 1px solid #ffffff22;
+        }
+
+        /* QUIZ PREVIEW */
+        .preview-area {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 380px;
+        }
+
+        .circle {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#7136d9,#142b69);
+            filter: blur(1px);
+            box-shadow: 0 0 100px #783aff55;
+        }
+
+        .quiz-card {
+            position: relative;
+            z-index: 2;
+            width: 340px;
+            padding: 27px;
+            border-radius: 22px;
+            background: linear-gradient(145deg,#24203e,#151329);
+            border: 1px solid #ffffff25;
+            box-shadow: 0 25px 80px #0009;
+            transform: rotate(-3deg);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-15px) rotate(-1deg); }
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            color: #aaa7c2;
+            font-size: 12px;
+        }
+
+        .timer {
+            background: #39235e;
+            color: #c7a5ff;
+            padding: 7px 12px;
+            border-radius: 8px;
+        }
+
+        .quiz-card h3 {
+            font-size: 19px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .answer {
+            padding: 13px;
+            border: 1px solid #ffffff18;
+            background: #ffffff08;
+            border-radius: 9px;
+            margin: 10px 0;
+            font-size: 13px;
+            color: #c4c0d8;
+        }
+
+        .answer.active {
+            background: #713de82c;
+            border-color: #a77aff;
+            color: white;
+        }
+
+        .progress {
+            height: 6px;
+            background: #ffffff17;
+            border-radius: 20px;
+            margin-top: 25px;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            width: 65%;
+            border-radius: 20px;
+            background: linear-gradient(90deg,#a15cff,#50d7ff);
+        }
+
+        .floating {
+            position: absolute;
+            z-index: 3;
+            padding: 15px 19px;
+            background: #25203d;
+            border: 1px solid #ffffff20;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px #0008;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .float-one {
+            top: 35px;
+            right: -5px;
+        }
+
+        .float-two {
+            bottom: 35px;
+            left: -10px;
+        }
+
+        /* STATS */
+        .stats {
+            margin: 0 8% 70px;
+            padding: 27px;
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            background: #ffffff08;
+            border: 1px solid #ffffff15;
+            border-radius: 18px;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .stat h2 {
+            font-size: 29px;
+            color: #b58aff;
+            margin-bottom: 7px;
+        }
+
+        .stat p {
+            font-size: 12px;
+            color: #aaa7c2;
+        }
+
+        /* SUBJECTS */
+        .section {
+            padding: 20px 8% 90px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading small {
+            color: #ad82ff;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            margin: 13px 0;
+        }
+
+        .section-heading p {
+            color: #aaa7c2;
+            font-size: 14px;
+        }
+
+        .subjects {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 22px;
+        }
+
+        .subject-card {
+            padding: 30px;
+            background: linear-gradient(145deg,#211d39,#131126);
+            border: 1px solid #ffffff16;
+            border-radius: 18px;
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            border-color: #9560ff;
+            box-shadow: 0 15px 40px #753cff22;
+        }
+
+        .subject-icon {
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            font-size: 27px;
+            margin-bottom: 24px;
+        }
+
+        .html-icon { background: #ff713522; }
+        .css-icon { background: #368bff22; }
+        .js-icon { background: #f6d94b22; }
+
+        .subject-card h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .subject-card p {
+            color: #aaa7c2;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .subject-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #aaa7c2;
+            font-size: 12px;
+        }
+
+        .subject-bottom a {
+            color: #bd9aff;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 30px 8%;
+            text-align: center;
+            color: #77738f;
+            border-top: 1px solid #ffffff12;
+            font-size: 12px;
+        }
+
+        @media(max-width:900px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .subjects {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:600px) {
+            nav {
+                padding: 20px 5%;
+            }
+
+            .nav-buttons .login {
+                display: none;
+            }
+
+            .hero {
+                padding: 65px 5%;
+            }
+
+            .hero h1 {
+                letter-spacing: -2px;
+            }
+
+            .quiz-card {
+                width: 290px;
+            }
+
+            .circle {
+                width: 280px;
+                height: 280px;
+            }
+
+            .float-one {
+                right: -5px;
+            }
+
+            .float-two {
+                left: -5px;
+            }
+
+            .stats {
+                margin: 0 5% 60px;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .subjects {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">QUIZ<span>NOVA.</span></div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="login" onclick="location.href='login.html'">Login</button>
+            <button class="signup" onclick="location.href='login.html'">Get Started ↗</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+
+        <div>
+            <div class="tag">✦ THE NEXT GENERATION QUIZ EXPERIENCE</div>
+
+            <h1>
+                Challenge Your
+                <span>Knowledge.</span>
+                Unlock Your Potential.
+            </h1>
+
+            <p>
+                Test your skills, explore new concepts, and compete with
+                others through an exciting online quiz experience.
+                Learn smarter and achieve more every day.
+            </p>
+
+            <div class="hero-actions">
+                <button class="primary-btn" onclick="location.href='login.html'">
+                    Start Quiz Now →
+                </button>
+
+                <button class="secondary-btn" onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">
+                    Explore Subjects
+                </button>
+            </div>
+        </div>
+
+        <div class="preview-area">
+            <div class="circle"></div>
+
+            <div class="floating float-one">🏆 Top Performer</div>
+            <div class="floating float-two">⚡ 65% Completed</div>
+
+            <div class="quiz-card">
+                <div class="card-top">
+                    <span>QUESTION 03 / 10</span>
+                    <span class="timer">⏱ 00:45</span>
+                </div>
+
+                <h3>Which language is used to structure a web page?</h3>
+
+                <div class="answer">A. JavaScript</div>
+                <div class="answer active">B. HTML &nbsp; ✓</div>
+                <div class="answer">C. Python</div>
+                <div class="answer">D. Java</div>
+
+                <div class="progress">
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <h2>03+</h2>
+            <p>Learning Subjects</p>
+        </div>
+
+        <div class="stat">
+            <h2>MCQ</h2>
+            <p>Question Format</p>
+        </div>
+
+        <div class="stat">
+            <h2>100%</h2>
+            <p>Interactive Learning</p>
+        </div>
+
+        <div class="stat">
+            <h2>24/7</h2>
+            <p>Practice Anytime</p>
+        </div>
+    </section>
+
+    <section class="section" id="subjects">
+
+        <div class="section-heading">
+            <small>EXPLORE & LEARN</small>
+            <h2>Choose Your Challenge</h2>
+            <p>Select a subject and test your knowledge with interactive MCQs.</p>
+        </div>
+
+        <div class="subjects">
+
+            <div class="subject-card">
+                <div class="subject-icon html-icon">🌐</div>
+                <h3>HTML</h3>
+                <p>Learn web page structure, elements, forms, semantic tags and more.</p>
+                <div class="subject-bottom">
+                    <span>Beginner Friendly</span>
+                    <a href="login.html">Start Quiz →</a>
+                </div>
+            </div>
+
+            <div class="subject-card">
+                <div class="subject-icon css-icon">🎨</div>
+                <h3>CSS</h3>
+                <p>Test your knowledge of styling, layouts, animations, flexbox and grid.</p>
+                <div class="subject-bottom">
+                    <span>Design Skills</span>
+                    <a href="login.html">Start Quiz →</a>
+                </div>
+            </div>
+
+            <div class="subject-card">
+                <div class="subject-icon js-icon">⚡</div>
+                <h3>JavaScript</h3>
+                <p>Explore variables, functions, events, DOM manipulation and logic.</p>
+                <div class="subject-bottom">
+                    <span>Programming</span>
+                    <a href="login.html">Start Quiz →</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="about">
+        © 2026 QuizNova | Online Quiz Application Mini Project
+        <br><br>
+        Learn • Practice • Improve
+    </footer>
+
+</body>
+</html>

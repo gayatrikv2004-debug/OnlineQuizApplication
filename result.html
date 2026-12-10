@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizNova | Quiz Results</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    background: #090817;
+    color: white;
+    min-height: 100vh;
+    padding: 25px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #793cff;
+    filter: blur(170px);
+    opacity: .2;
+    top: -120px;
+    left: -100px;
+    z-index: -1;
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0 30px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #a875ff;
+}
+
+.navbar a {
+    color: #bba1ff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.trophy {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.header p {
+    color: #aaa7c2;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.result-card {
+    padding: 35px;
+    border-radius: 22px;
+    background: linear-gradient(145deg,#211d39,#131126);
+    border: 1px solid #ffffff20;
+    box-shadow: 0 25px 70px #0008;
+}
+
+.score-area {
+    text-align: center;
+    padding: 20px 0 35px;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.score-circle {
+    width: 175px;
+    height: 175px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(#9a5cff var(--percentage),#ffffff17 0);
+    position: relative;
+}
+
+.score-circle::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: #19152d;
+}
+
+.score-content {
+    position: relative;
+    z-index: 1;
+}
+
+.score-content h2 {
+    font-size: 38px;
+}
+
+.score-content p {
+    color: #aaa7c2;
+    font-size: 12px;
+}
+
+.score-area h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.score-area > p {
+    color: #aaa7c2;
+    font-size: 13px;
+}
+
+.details {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    padding: 30px 0;
+}
+
+.detail-box {
+    padding: 20px 10px;
+    text-align: center;
+    background: #ffffff08;
+    border: 1px solid #ffffff12;
+    border-radius: 13px;
+}
+
+.detail-box h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.detail-box p {
+    color: #aaa7c2;
+    font-size: 11px;
+}
+
+.correct { color: #55e6a0; }
+.incorrect { color: #ff8585; }
+.unanswered { color: #f3c66c; }
+.total { color: #b58aff; }
+
+.info {
+    padding: 20px;
+    border-radius: 13px;
+    background: #ffffff08;
+    border: 1px solid #ffffff12;
+    margin-bottom: 25px;
+}
+
+.info h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.info p {
+    color: #aaa7c2;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.buttons button {
+    padding: 14px 23px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.buttons button:hover {
+    transform: translateY(-3px);
+}
+
+.retake {
+    color: white;
+    background: linear-gradient(120deg,#9b5cff,#6334dc);
+}
+
+.dashboard {
+    color: white;
+    background: #302b47;
+}
+
+footer {
+    text-align: center;
+    color: #77738f;
+    font-size: 11px;
+    margin-top: 30px;
+}
+
+@media(max-width:650px) {
+    .details {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .result-card {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">QUIZ<span>NOVA.</span></div>
+    <a href="student.html">← Student Dashboard</a>
+</nav>
+
+<main class="container">
+
+    <div class="header">
+        <div class="trophy">🏆</div>
+        <h1>Quiz Completed!</h1>
+        <p>Great effort! Here is your quiz performance report.</p>
+    </div>
+
+    <section class="result-card">
+
+        <div class="score-area">
+
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-content">
+                    <h2 id="percentage">0%</h2>
+                    <p>YOUR SCORE</p>
+                </div>
+            </div>
+
+            <h3 id="performance">Keep Learning!</h3>
+            <p id="resultMessage">Your result has been calculated.</p>
+
+        </div>
+
+        <div class="details">
+
+            <div class="detail-box">
+                <h2 class="correct" id="correct">0</h2>
+                <p>Correct</p>
+            </div>
+
+            <div class="detail-box">
+                <h2 class="incorrect" id="incorrect">0</h2>
+                <p>Incorrect</p>
+            </div>
+
+            <div class="detail-box">
+                <h2 class="unanswered" id="unanswered">0</h2>
+                <p>Unanswered</p>
+            </div>
+
+            <div class="detail-box">
+                <h2 class="total" id="total">0</h2>
+                <p>Total Questions</p>
+            </div>
+
+        </div>
+
+        <div class="info">
+            <h3>📊 Performance Summary</h3>
+            <p id="summary"></p>
+        </div>
+
+        <div class="buttons">
+            <button class="retake" onclick="retakeQuiz()">
+                ↻ Retake Quiz
+            </button>
+
+            <button class="dashboard" onclick="location.href='student.html'">
+                Dashboard →
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 QuizNova | Online Quiz Application
+</footer>
+
+<script>
+const student = JSON.parse(localStorage.getItem("currentStudent"));
+const result = JSON.parse(localStorage.getItem("latestQuizResult"));
+
+if (!student || !result) {
+    alert("No quiz result found. Please take a quiz first.");
+    window.location.href = student ? "student.html" : "login.html";
+} else {
+
+    const correct = Number(result.score);
+    const total = Number(result.total);
+    const percentage = Number(result.percentage);
+
+    const incorrect = total - correct;
+    const unanswered = Number(result.unanswered || 0);
+
+    document.getElementById("percentage").textContent = percentage + "%";
+    document.getElementById("correct").textContent = correct;
+    document.getElementById("incorrect").textContent =
+        Math.max(0, incorrect - unanswered);
+    document.getElementById("unanswered").textContent = unanswered;
+    document.getElementById("total").textContent = total;
+
+    document.getElementById("scoreCircle").style.setProperty(
+        "--percentage", percentage + "%"
+    );
+
+    let performance = "";
+    let message = "";
+
+    if (percentage >= 90) {
+        performance = "Excellent Performance! 🌟";
+        message = "Outstanding! You have demonstrated excellent knowledge.";
+    } else if (percentage >= 75) {
+        performance = "Very Good! 🎉";
+        message = "Great work! You have a strong understanding of this subject.";
+    } else if (percentage >= 50) {
+        performance = "Good Effort! 👍";
+        message = "Nice attempt! Keep practicing to improve your score.";
+    } else {
+        performance = "Keep Learning! 💪";
+        message = "Don't give up. Practice more and try again!";
+    }
+
+    document.getElementById("performance").textContent = performance;
+    document.getElementById("resultMessage").textContent = message;
+
+    document.getElementById("summary").textContent =
+        student.name + ", you completed the " + result.subject +
+        " quiz and scored " + correct + " out of " + total +
+        " questions (" + percentage + "%). Keep learning and improving!";
+
+}
+
+function retakeQuiz() {
+    window.location.href = "quiz.html";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizNova | Online Examination</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    background: #090817;
+    color: white;
+    min-height: 100vh;
+}
+
+.navbar {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #141126;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.logo span {
+    color: #a875ff;
+}
+
+.timer {
+    padding: 12px 20px;
+    border-radius: 10px;
+    background: #2c1d46;
+    color: #c7a5ff;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.timer.warning {
+    background: #57232b;
+    color: #ff9999;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 25px;
+}
+
+.quiz-card,
+.side-card {
+    background: #17142a;
+    border: 1px solid #ffffff16;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.subject-label {
+    display: inline-block;
+    background: #38245c;
+    color: #c5a5ff;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.question-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #aaa7c2;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.progress {
+    width: 100%;
+    height: 7px;
+    background: #ffffff15;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#a15cff,#50d7ff);
+    transition: .3s;
+}
+
+.question {
+    font-size: 22px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.options {
+    display: grid;
+    gap: 13px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #ffffff20;
+    border-radius: 11px;
+    background: #ffffff08;
+    color: #d1cde0;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.option:hover {
+    border-color: #9560ff;
+    background: #793fe620;
+}
+
+.option.selected {
+    border-color: #a477ff;
+    background: #713de82c;
+    color: white;
+}
+
+.option-letter {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    background: #ffffff12;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.nav-btn,
+.submit-btn {
+    padding: 13px 22px;
+    border-radius: 9px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.previous {
+    color: white;
+    background: #302b47;
+}
+
+.next {
+    color: white;
+    background: linear-gradient(120deg,#9b5cff,#6334dc);
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 25px;
+    color: white;
+    background: linear-gradient(120deg,#16ad76,#087d62);
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.side-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.side-card p {
+    font-size: 12px;
+    color: #9994b2;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+.question-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 10px;
+}
+
+.q-number {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: #302b47;
+    color: #d0cbe2;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.q-number.current {
+    background: #8449e9;
+    color: white;
+}
+
+.q-number.answered {
+    background: #14875e;
+    color: white;
+}
+
+.legend {
+    margin-top: 25px;
+    display: grid;
+    gap: 13px;
+    font-size: 11px;
+    color: #aaa7c2;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.green { background: #14875e; }
+.purple { background: #8449e9; }
+.gray { background: #302b47; }
+
+@media(max-width:850px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .side-card {
+        order: -1;
+    }
+}
+
+@media(max-width:550px) {
+    .navbar {
+        padding: 18px;
+    }
+
+    .container {
+        padding: 0 14px;
+        margin: 20px auto;
+    }
+
+    .quiz-card,
+    .side-card {
+        padding: 20px;
+    }
+
+    .question {
+        font-size: 18px;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">QUIZ<span>NOVA.</span></div>
+    <div class="timer" id="timer">⏱ 10:00</div>
+</header>
+
+<div class="container">
+
+    <main class="quiz-card">
+
+        <div class="subject-label" id="subjectName">HTML QUIZ</div>
+
+        <div class="question-top">
+            <span id="questionCount">QUESTION 1 OF 10</span>
+            <span>+1 POINT</span>
+        </div>
+
+        <div class="progress">
+            <span id="progressBar"></span>
+        </div>
+
+        <h2 class="question" id="questionText"></h2>
+
+        <div class="options" id="options"></div>
+
+        <div class="navigation">
+            <button class="nav-btn previous" id="previousBtn" onclick="previousQuestion()">
+                ← Previous
+            </button>
+
+            <button class="nav-btn next" id="nextBtn" onclick="nextQuestion()">
+                Next →
+            </button>
+        </div>
+
+    </main>
+
+    <aside class="side-card">
+        <h3>Question Navigator</h3>
+        <p>Choose a question number to move directly to it.</p>
+
+        <div class="question-grid" id="questionGrid"></div>
+
+        <div class="legend">
+            <span><i class="dot green"></i> Answered</span>
+            <span><i class="dot purple"></i> Current Question</span>
+            <span><i class="dot gray"></i> Not Answered</span>
+        </div>
+
+        <button class="submit-btn" onclick="submitQuiz()">
+            Submit Quiz ✓
+        </button>
+    </aside>
+
+</div>
+
+<script>
+const student = JSON.parse(localStorage.getItem("currentStudent"));
+
+if (!student) {
+    alert("Please login first.");
+    window.location.href = "login.html";
+}
+
+const subject = localStorage.getItem("selectedSubject") || "HTML";
+
+const quizData = {
+    HTML: [
+        {q:"What does HTML stand for?",o:["Hyper Text Markup Language","High Text Machine Language","Hyperlinks Text Mark Language","Home Tool Markup Language"],a:0},
+        {q:"Which tag is used for the largest heading?",o:["<h6>","<head>","<h1>","<heading>"],a:2},
+        {q:"Which tag creates a hyperlink?",o:["<link>","<a>","<href>","<url>"],a:1},
+        {q:"Which tag inserts an image?",o:["<image>","<img>","<picture>","<src>"],a:1},
+        {q:"Which attribute specifies an image path?",o:["href","link","src","alt"],a:2},
+        {q:"Which tag creates an unordered list?",o:["<ol>","<ul>","<li>","<list>"],a:1},
+        {q:"Which tag creates a line break?",o:["<break>","<lb>","<br>","<hr>"],a:2},
+        {q:"Which HTML tag is used to create a form?",o:["<input>","<form>","<submit>","<data>"],a:1},
+        {q:"Which attribute provides alternative image text?",o:["title","src","alt","name"],a:2},
+        {q:"Which declaration defines an HTML5 document?",o:["<html5>","<!DOCTYPE html>","<doctype>","<document>"],a:1}
+    ],
+
+    CSS: [
+        {q:"What does CSS stand for?",o:["Computer Style Sheets","Cascading Style Sheets","Creative Style System","Colorful Style Sheets"],a:1},
+        {q:"Which property changes text color?",o:["font-color","text-color","color","background"],a:2},
+        {q:"Which symbol selects a class?",o:["#",".","*","@"],a:1},
+        {q:"Which property changes background color?",o:["background-color","color","bgcolor","background-style"],a:0},
+        {q:"Which property makes text bold?",o:["font-weight","font-style","text-bold","bold"],a:0},
+        {q:"Which layout system uses rows and columns?",o:["Flexbox","Grid","Float","Inline"],a:1},
+        {q:"Which property adds space inside an element?",o:["margin","padding","border","outline"],a:1},
+        {q:"Which property controls rounded corners?",o:["corner","border-radius","round","radius"],a:1},
+        {q:"Which selector targets an element ID?",o:[".","#","*","&"],a:1},
+        {q:"Which rule supports responsive design?",o:["@media","@screen","@responsive","@mobile"],a:0}
+    ],
+
+    JavaScript: [
+        {q:"Which keyword declares a variable?",o:["var","int","string","define"],a:0},
+        {q:"Which method prints output in the console?",o:["print()","console.log()","write()","output()"],a:1},
+        {q:"Which symbol is used for strict equality?",o:["=","==","===","!="],a:2},
+        {q:"Which keyword declares a constant?",o:["let","var","const","static"],a:2},
+        {q:"Which method selects an element by ID?",o:["getElementById()","getByClass()","queryID()","selectID()"],a:0},
+        {q:"Which data type represents true or false?",o:["String","Number","Boolean","Object"],a:2},
+        {q:"Which method adds an item to an array?",o:["push()","pop()","shift()","join()"],a:0},
+        {q:"Which event occurs when a button is clicked?",o:["change","click","hover","load"],a:1},
+        {q:"Which keyword defines a function?",o:["function","method","func","define"],a:0},
+        {q:"Which operator is used for addition?",o:["-","*","+","/"],a:2}
+    ]
+};
+
+const questions = quizData[subject] || quizData.HTML;
+
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
+let timeLeft = 600;
+let submitted = false;
+
+document.getElementById("subjectName").textContent = subject.toUpperCase() + " QUIZ";
+
+function renderQuestion() {
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionCount").textContent =
+        `QUESTION ${currentQuestion + 1} OF ${questions.length}`;
+
+    document.getElementById("questionText").textContent = q.q;
+
+    document.getElementById("progressBar").style.width =
+        ((currentQuestion + 1) / questions.length * 100) + "%";
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.o.forEach((option,index) => {
+        const button = document.createElement("button");
+        button.className = "option";
+
+        if (answers[currentQuestion] === index) {
+            button.classList.add("selected");
+        }
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = String.fromCharCode(65 + index);
+
+        const text = document.createElement("span");
+        text.textContent = option;
+
+        button.append(letter,text);
+
+        button.onclick = () => {
+            answers[currentQuestion] = index;
+            renderQuestion();
+        };
+
+        options.appendChild(button);
+    });
+
+    document.getElementById("previousBtn").disabled = currentQuestion === 0;
+
+    document.getElementById("nextBtn").disabled =
+        currentQuestion === questions.length - 1;
+
+    renderNavigator();
+}
+
+function renderNavigator() {
+    const grid = document.getElementById("questionGrid");
+    grid.innerHTML = "";
+
+    questions.forEach((q,index) => {
+        const button = document.createElement("button");
+        button.className = "q-number";
+        button.textContent = index + 1;
+
+        if (answers[index] !== null) {
+            button.classList.add("answered");
+        }
+
+        if (currentQuestion === index) {
+            button.classList.add("current");
+        }
+
+        button.onclick = () => {
+            currentQuestion = index;
+            renderQuestion();
+        };
+
+        grid.appendChild(button);
+    });
+}
+
+function previousQuestion() {
+    if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+    }
+}
+
+function nextQuestion() {
+    if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+    }
+}
+
+function submitQuiz(autoSubmit = false) {
+    if (submitted) return;
+
+    const unanswered = answers.filter(answer => answer === null).length;
+
+    if (!autoSubmit && unanswered > 0) {
+        const confirmSubmit = confirm(
+            `You have ${unanswered} unanswered questions. Submit anyway?`
+        );
+
+        if (!confirmSubmit) return;
+    }
+
+    if (!autoSubmit && !confirm("Are you sure you want to submit your quiz?")) {
+        return;
+    }
+
+    submitted = true;
+    clearInterval(timerInterval);
+
+    let score = 0;
+
+    questions.forEach((question,index) => {
+        if (answers[index] === question.a) {
+            score++;
+        }
+    });
+
+    const percentage = Math.round(score / questions.length * 100);
+
+    const allResults = JSON.parse(localStorage.getItem("quizResults")) || [];
+
+    allResults.push({
+        email: student.email,
+        name: student.name,
+        subject: subject,
+        score: score,
+        total: questions.length,
+        percentage: percentage,
+        date: new Date().toLocaleDateString()
+    });
+
+    localStorage.setItem("quizResults", JSON.stringify(allResults));
+
+    localStorage.setItem("latestQuizResult", JSON.stringify({
+        subject, score, total: questions.length, percentage
+    }));
+
+    window.location.href = "result.html";
+}
+
+function updateTimer() {
+    const timer = document.getElementById("timer");
+
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    timer.textContent =
+        "⏱ " + String(minutes).padStart(2,"0") + ":" +
+        String(seconds).padStart(2,"0");
+
+    if (timeLeft <= 60) {
+        timer.classList.add("warning");
+    }
+
+    if (timeLeft <= 0) {
+        submitQuiz(true);
+        return;
+    }
+
+    timeLeft--;
+}
+
+renderQuestion();
+updateTimer();
+
+const timerInterval = setInterval(updateTimer,1000);
+</script>
+
+</body>
+</html>

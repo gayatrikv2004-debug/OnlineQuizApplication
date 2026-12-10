@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuizNova | Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #090817;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #783cff;
+    filter: blur(170px);
+    opacity: .25;
+    top: -130px;
+    left: -100px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #00c8ff;
+    filter: blur(170px);
+    opacity: .16;
+    bottom: -100px;
+    right: -80px;
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #17142a;
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 30px 100px #0009;
+}
+
+/* LEFT PANEL */
+.left-panel {
+    padding: 55px 45px;
+    background: linear-gradient(145deg,#5425a9,#171b50);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.left-panel::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid #ffffff20;
+    border-radius: 50%;
+    right: -100px;
+    top: 100px;
+    box-shadow: 0 0 0 40px #ffffff08,
+                0 0 0 80px #ffffff05;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+}
+
+.logo span {
+    color: #d0b5ff;
+}
+
+.left-content {
+    position: relative;
+    z-index: 1;
+}
+
+.left-content h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+}
+
+.left-content p {
+    color: #ddd0ff;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 350px;
+}
+
+.features {
+    position: relative;
+    z-index: 1;
+}
+
+.feature {
+    display: flex;
+    gap: 13px;
+    align-items: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #eee8ff;
+}
+
+.feature-icon {
+    width: 35px;
+    height: 35px;
+    background: #ffffff20;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+}
+
+/* RIGHT PANEL */
+.right-panel {
+    padding: 45px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.back {
+    color: #aaa4c1;
+    font-size: 12px;
+    text-decoration: none;
+    margin-bottom: 35px;
+}
+
+.back:hover {
+    color: white;
+}
+
+.tabs {
+    display: flex;
+    background: #0e0c1b;
+    padding: 5px;
+    border-radius: 11px;
+    margin-bottom: 30px;
+}
+
+.tab {
+    width: 50%;
+    padding: 12px;
+    color: #aaa4c1;
+    background: transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+.tab.active {
+    background: linear-gradient(120deg,#9654ff,#6534d7);
+    color: white;
+}
+
+.heading {
+    margin-bottom: 25px;
+}
+
+.heading h2 {
+    font-size: 28px;
+    margin-bottom: 9px;
+}
+
+.heading p {
+    color: #9994b2;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    color: #d4d0e4;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #ffffff20;
+    border-radius: 9px;
+    background: #0e0c1b;
+    color: white;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.form-group input:focus {
+    border-color: #a477ff;
+    box-shadow: 0 0 0 3px #9654ff20;
+}
+
+.password-wrap {
+    display: flex;
+    gap: 8px;
+}
+
+.password-wrap input {
+    flex: 1;
+}
+
+.show-btn {
+    background: #292440;
+    border: 1px solid #ffffff20;
+    border-radius: 9px;
+    padding: 0 12px;
+    color: #c5b1ff;
+    cursor: pointer;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    background: linear-gradient(120deg,#9b5cff,#6334dc);
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 8px 25px #753cff44;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #753cff77;
+}
+
+.switch-text {
+    text-align: center;
+    color: #9994b2;
+    font-size: 12px;
+    margin-top: 23px;
+}
+
+.switch-text a {
+    color: #b78aff;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.message {
+    font-size: 12px;
+    margin-top: 12px;
+    color: #ff9b9b;
+    min-height: 15px;
+}
+
+@media(max-width:800px) {
+    .container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+
+    .left-panel {
+        display: none;
+    }
+
+    .right-panel {
+        padding: 40px 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="left-panel">
+        <div class="logo">QUIZ<span>NOVA.</span></div>
+
+        <div class="left-content">
+            <h1>Welcome to a Smarter Way of Learning.</h1>
+            <p>
+                Challenge yourself, improve your skills and discover
+                your potential with our interactive quiz platform.
+            </p>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                Practice with interactive MCQs
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⏱️</div>
+                Test your speed with timed quizzes
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏆</div>
+                Track your performance
+            </div>
+        </div>
+    </div>
+
+    <div class="right-panel">
+
+        <a href="index.html" class="back">← Back to Home</a>
+
+        <div class="tabs">
+            <button class="tab active" id="studentTab" onclick="showStudent()">Student</button>
+            <button class="tab" id="adminTab" onclick="showAdmin()">Admin</button>
+        </div>
+
+        <!-- STUDENT LOGIN -->
+        <div id="studentLogin">
+            <div class="heading">
+                <h2>Welcome Back 👋</h2>
+                <p>Enter your details to access your quiz dashboard.</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        <button type="button" class="show-btn" onclick="togglePassword('loginPassword',this)">Show</button>
+                    </div>
+                </div>
+
+                <button class="main-btn" type="submit">Login to Account →</button>
+                <p class="message" id="loginMessage"></p>
+            </form>
+
+            <div class="switch-text">
+                Don't have an account?
+                <a onclick="showRegister()">Create Account</a>
+            </div>
+        </div>
+
+        <!-- STUDENT REGISTRATION -->
+        <div id="studentRegister" class="hidden">
+            <div class="heading">
+                <h2>Create Account ✨</h2>
+                <p>Register as a student and start your learning journey.</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" minlength="6" required>
+                </div>
+
+                <button class="main-btn" type="submit">Create My Account →</button>
+                <p class="message" id="registerMessage"></p>
+            </form>
+
+            <div class="switch-text">
+                Already have an account?
+                <a onclick="showLogin()">Login Here</a>
+            </div>
+        </div>
+
+        <!-- ADMIN LOGIN -->
+        <div id="adminLogin" class="hidden">
+            <div class="heading">
+                <h2>Admin Portal 🔐</h2>
+                <p>Login to manage questions and quiz activities.</p>
+            </div>
+
+            <form id="adminForm">
+                <div class="form-group">
+                    <label>Admin Email</label>
+                    <input type="email" id="adminEmail" placeholder="Enter admin email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Admin Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+                        <button type="button" class="show-btn" onclick="togglePassword('adminPassword',this)">Show</button>
+                    </div>
+                </div>
+
+                <button class="main-btn" type="submit">Access Admin Panel →</button>
+                <p class="message" id="adminMessage"></p>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showStudent() {
+    document.getElementById("studentLogin").classList.remove("hidden");
+    document.getElementById("studentRegister").classList.add("hidden");
+    document.getElementById("adminLogin").classList.add("hidden");
+
+    document.getElementById("studentTab").classList.add("active");
+    document.getElementById("adminTab").classList.remove("active");
+}
+
+function showAdmin() {
+    document.getElementById("studentLogin").classList.add("hidden");
+    document.getElementById("studentRegister").classList.add("hidden");
+    document.getElementById("adminLogin").classList.remove("hidden");
+
+    document.getElementById("studentTab").classList.remove("active");
+    document.getElementById("adminTab").classList.add("active");
+}
+
+function showRegister() {
+    document.getElementById("studentLogin").classList.add("hidden");
+    document.getElementById("studentRegister").classList.remove("hidden");
+    document.getElementById("adminLogin").classList.add("hidden");
+}
+
+function showLogin() {
+    showStudent();
+}
+
+function togglePassword(id, button) {
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "Hide";
+    } else {
+        input.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+// Student Registration
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const password = document.getElementById("regPassword").value;
+
+    const students = JSON.parse(localStorage.getItem("students")) || [];
+
+    if (students.some(student => student.email === email)) {
+        document.getElementById("registerMessage").textContent =
+            "This email is already registered.";
+        return;
+    }
+
+    students.push({name, email, password});
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    alert("Registration successful! Please login.");
+
+    document.getElementById("registerForm").reset();
+    document.getElementById("registerMessage").textContent = "";
+
+    showLogin();
+});
+
+// Student Login
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const students = JSON.parse(localStorage.getItem("students")) || [];
+
+    const student = students.find(s =>
+        s.email === email && s.password === password
+    );
+
+    if (student) {
+        localStorage.setItem("currentStudent", JSON.stringify(student));
+        window.location.href = "student.html";
+    } else {
+        document.getElementById("loginMessage").textContent =
+            "Invalid email or password. Please register first.";
+    }
+});
+
+// Demo Admin Login
+document.getElementById("adminForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById("adminEmail").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    if (email === "admin@quiznova.com" && password === "admin123") {
+        localStorage.setItem("adminLoggedIn", "true");
+        window.location.href = "admin.html";
+    } else {
+        document.getElementById("adminMessage").textContent =
+            "Invalid admin credentials.";
+    }
+});
+</script>
+
+</body>
+</html>
